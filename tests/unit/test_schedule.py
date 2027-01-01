@@ -175,14 +175,7 @@ def test_homelab_inventory_is_weekly_and_enabled() -> None:
     assert p2_monthly == {"5"}
     assert p1_monthly.isdisjoint(p2_monthly)
     assert "scanner_schedule_jobs" not in pihole_hosts["pihole-01"]
-    p2_jobs = pihole_hosts["pihole-02"]["scanner_schedule_jobs"]
-    assert [job["command"] for job in p2_jobs] == ["quick", "audit", "rootkit"]
-    assert [job["schedule"] for job in p2_jobs] == [
-        "20 5 * * 0",
-        "30 6 * * 0",
-        "30 7 * * 0",
-    ]
-    assert all(_dow(job["schedule"]) == "0" for job in p2_jobs)
+    assert "scanner_schedule_jobs" not in pihole_hosts["pihole-02"]
     assert pihole_hosts["pihole-02"]["scanner_scan_cpu_nice"] == 15
     assert "scanner_scan_cpu_nice" not in pihole_hosts["pihole-01"]
 
