@@ -174,6 +174,10 @@ def test_homelab_inventory_is_weekly_and_enabled() -> None:
     assert p1_monthly == {"6"}
     assert p2_monthly == {"5"}
     assert p1_monthly.isdisjoint(p2_monthly)
+    assert "scanner_schedule_jobs" not in pihole_hosts["pihole-01"]
+    assert "scanner_schedule_jobs" not in pihole_hosts["pihole-02"]
+    assert pihole_hosts["pihole-02"]["scanner_scan_cpu_nice"] == 15
+    assert "scanner_scan_cpu_nice" not in pihole_hosts["pihole-01"]
 
 
 def test_common_role_drops_anacron_daily() -> None:
